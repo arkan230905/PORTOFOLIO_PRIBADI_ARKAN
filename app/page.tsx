@@ -141,12 +141,12 @@ export default function Home() {
       <main id="top">
         <section className="hero section-pad">
           <div className="hero-meta">
-            <span>PENGEMBANG WEB · DUKUNGAN PROSES BISNIS &amp; ERP · DESAIN UI/UX</span>
+            <span>PORTOFOLIO PRIBADI · MUHAMMAD ARKAN ABIYYU</span>
             <span><HeaderTime /></span>
           </div>
           <div className="hero-main">
             <div className="hero-title-wrap">
-              <p className="hero-kicker"><Asterisk size={17} /> MERANCANG SISTEM DIGITAL YANG BERMANFAAT</p>
+              <p className="hero-kicker"><Asterisk size={17} /> KUMPULAN KARYA, PROYEK, DAN PENGALAMAN SAYA</p>
               <h1 className="hero-title">
                 <span className="hero-line"><span>Muhammad</span></span>
                 <span className="hero-line hero-line-second"><em>Arkan</em></span>

@@ -5,6 +5,7 @@ import type { PointerEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import projects, { type Project } from "../data/projects";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -63,7 +64,11 @@ export default function ProjectShowcase() {
   useEffect(() => {
     const viewport = viewportRef.current;
     const track = trackRef.current;
-    if (!viewport || !track) return;
+    if (!viewport || !track || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let isInteracting = false;
+    let resumeTimer: number | undefined;
+
     const handleScroll = () => {
       const firstCard = track.firstElementChild as HTMLElement | null;
       const nextCard = track.children.item(1) as HTMLElement | null;
@@ -85,9 +90,60 @@ export default function ProjectShowcase() {
       });
     };
 
+    const pauseWhileInteracting = () => {
+      isInteracting = true;
+      if (resumeTimer !== undefined) {
+        window.clearTimeout(resumeTimer);
+        resumeTimer = undefined;
+      }
+    };
+
+    const resumeAfterIdle = () => {
+      isInteracting = true;
+      if (resumeTimer !== undefined) window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => {
+        isInteracting = viewport.contains(document.activeElement);
+        resumeTimer = undefined;
+      }, 1400);
+    };
+
+    const handleFocusOut = (event: FocusEvent) => {
+      if (event.relatedTarget instanceof Node && viewport.contains(event.relatedTarget)) return;
+      resumeAfterIdle();
+    };
+
     viewport.addEventListener("scroll", handleScroll, { passive: true });
+    viewport.addEventListener("pointerdown", pauseWhileInteracting);
+    window.addEventListener("pointerup", resumeAfterIdle);
+    window.addEventListener("pointercancel", resumeAfterIdle);
+    viewport.addEventListener("wheel", resumeAfterIdle, { passive: true });
+    viewport.addEventListener("touchstart", pauseWhileInteracting, { passive: true });
+    viewport.addEventListener("touchend", resumeAfterIdle, { passive: true });
+    viewport.addEventListener("touchcancel", resumeAfterIdle, { passive: true });
+    viewport.addEventListener("keydown", resumeAfterIdle);
+    viewport.addEventListener("focusin", pauseWhileInteracting);
+    viewport.addEventListener("focusout", handleFocusOut);
+    const autoScroll = window.setInterval(() => {
+      const bounds = viewport.getBoundingClientRect();
+      const isVisible = bounds.bottom > 0 && bounds.top < window.innerHeight;
+      if (isVisible && !document.hidden && !isInteracting && !dragRef.current) {
+        viewport.scrollLeft += 0.9;
+      }
+    }, 50);
+
     return () => {
-      viewport.removeEventListener("scroll", handleScroll);
+      window.clearInterval(autoScroll);
+      if (resumeTimer !== undefined) window.clearTimeout(resumeTimer);
+      viewport.removeEventListener("pointerdown", pauseWhileInteracting);
+      window.removeEventListener("pointerup", resumeAfterIdle);
+      window.removeEventListener("pointercancel", resumeAfterIdle);
+      viewport.removeEventListener("wheel", resumeAfterIdle);
+      viewport.removeEventListener("touchstart", pauseWhileInteracting);
+      viewport.removeEventListener("touchend", resumeAfterIdle);
+      viewport.removeEventListener("touchcancel", resumeAfterIdle);
+      viewport.removeEventListener("keydown", resumeAfterIdle);
+      viewport.removeEventListener("focusin", pauseWhileInteracting);
+      viewport.removeEventListener("focusout", handleFocusOut);
     };
   }, []);
 
@@ -187,7 +243,7 @@ export default function ProjectShowcase() {
 
       <div className="projects-foot">
         <span>GESER ATAU SERET UNTUK MENJELAJAH</span>
-        <span>GULIR HORIZONTAL UNTUK JELAJAH ↗</span>
+        <span>BERGERAK OTOMATIS SAAT DIAM ↗</span>
       </div>
     </section>
   );
@@ -196,53 +252,19 @@ export default function ProjectShowcase() {
 function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="project-card">
-      <div className={`project-visual visual-${project.visual}`} role="img" aria-label={`Ilustrasi proyek ${project.title}`}>
+      <div className="project-visual">
+        <Image
+          className="project-cover"
+          src={project.coverImage}
+          alt={project.coverAlt}
+          fill
+          sizes="(max-width: 700px) 86vw, (max-width: 1452px) 42vw, 610px"
+          unoptimized
+        />
         <div className="visual-topline">
           <span>MUHAMMAD ARKAN ABIYYU / KARYA PILIHAN</span>
           <span>{project.number} — 04</span>
         </div>
-        {project.visual === "simcost" && (
-          <div className="mock-dashboard">
-            <div className="mock-sidebar"><i /><i /><i /><i /></div>
-            <div className="mock-content">
-              <div className="mock-label">BIAYA PRODUKSI / HPP</div>
-              <div className="mock-big">BBB + BTKL + BOP</div>
-              <div className="mock-chart"><b /><b /><b /><b /><b /><b /><b /><b /><b /><b /><b /><b /></div>
-              <div className="mock-row"><i /><i /><i /></div>
-            </div>
-          </div>
-        )}
-        {project.visual === "bistara" && (
-          <div className="bistara-art">
-            <span className="bistara-small">TEKNOLOGI YANG MEMUDAHKAN</span>
-            <strong>BI<span>S</span>TARA</strong>
-            <span className="bistara-line" />
-            <span className="bistara-bottom">SOLUSI DIGITAL<br />UNTUK UMKM INDONESIA</span>
-          </div>
-        )}
-        {project.visual === "pomn" && (
-          <div className="pomn-art">
-            <div className="pomn-desktop">
-              <span>BUMDES SAUYUNAN</span>
-              <strong>Pengelolaan digital,<br /><em>tumbuh bersama.</em></strong>
-              <i />
-              <small>KONSEP LANDING PAGE DESKTOP</small>
-            </div>
-            <div className="pomn-mobile">
-              <span />
-              <b />
-              <i /><i /><i />
-            </div>
-          </div>
-        )}
-        {project.visual === "siacloud" && (
-          <div className="siacloud-art">
-            <span className="siacloud-kicker">BELAJAR · BERLATIH · BERBAGI</span>
-            <strong>SIA<span>Cloud</span></strong>
-            <i />
-            <span className="siacloud-caption">PEMBELAJARAN AKUNTANSI DIGITAL</span>
-          </div>
-        )}
         <span className="visual-index">{project.number} / 04</span>
       </div>
       <div className="project-info">

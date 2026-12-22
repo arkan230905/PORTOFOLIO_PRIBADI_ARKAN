@@ -18,7 +18,8 @@ const projects = [
       "Melakukan pengujian kotak hitam (Black Box) dengan metode Waterfall; evaluasi implementasi melibatkan 47 responden.",
     ],
     tags: ["Laravel", "MySQL", "UML", "ERD", "HPP"],
-    visual: "simcost",
+    coverImage: "/docs/images/photos/projects/simcost-product-hpp.jpg",
+    coverAlt: "Tampilan daftar Harga Pokok Produksi pada aplikasi SIMCOST",
     metrics: [
       { value: "47", label: "Responden evaluasi pengguna" },
       { value: "71,9%", label: "Rata-rata kepuasan" },
@@ -78,7 +79,8 @@ const projects = [
       "Menyusun dokumentasi aplikasi dan panduan pengguna.",
     ],
     tags: ["Laravel", "MySQL", "Vite", "11 modul", "Multi-peran"],
-    visual: "bistara",
+    coverImage: "/docs/images/photos/projects/bistara-storefront.jpg",
+    coverAlt: "Tampilan katalog toko UMKM pada aplikasi BISTARA",
     metrics: [
       { value: "11", label: "Modul admin/pemilik yang dikembangkan" },
       { value: "03", label: "Peran: admin, kasir, dan pelanggan" },
@@ -138,7 +140,8 @@ const projects = [
       "Menerapkan identitas visual BUMDes secara konsisten dan menyesuaikan desain dengan konteks masyarakat desa.",
     ],
     tags: ["Figma", "UI/UX", "Situs web", "Android"],
-    visual: "pomn",
+    coverImage: "/docs/images/photos/projects/pomn-desktop-website.jpg",
+    coverAlt: "Prototipe situs BUMDes Sauyunan untuk layanan air bersih",
     metrics: [
       { value: "02", label: "Platform: situs web desktop dan aplikasi Android" },
       { value: "Figma", label: "Perancangan dan prototipe interaktif" },
@@ -198,7 +201,8 @@ const projects = [
       "Menggunakan modul dan manual book SIACloud sebagai bahan ajar.",
     ],
     tags: ["Akuntansi digital", "Presentasi", "Pengabdian masyarakat"],
-    visual: "siacloud",
+    coverImage: "/docs/images/photos/projects/siacloud-projector-demo.jpg",
+    coverAlt: "Pemapar mendemonstrasikan aplikasi SIACloud kepada peserta",
     metrics: [
       { value: "02", label: "Sekolah mitra: SMKN 1 Garut dan SMKN 11 Bandung" },
       { value: "SIACloud", label: "Materi aplikasi akuntansi perusahaan jasa" },
