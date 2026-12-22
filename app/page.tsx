@@ -115,7 +115,6 @@ export default function Home() {
     <>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Ke beranda">MA<span>.</span></a>
-        <div className="header-center"><span className="status-pulse" /> KOTA BEKASI, JAWA BARAT · INDONESIA</div>
         <nav className="desktop-nav" aria-label="Navigasi utama">
           {navItems.map(([label, href]) => <a key={label} href={href}>{label}</a>)}
         </nav>
@@ -166,11 +165,6 @@ export default function Home() {
           </div>
           <div className="hero-bottom">
             <p className="hero-intro">Lulusan Sistem Informasi Akuntansi yang berfokus pada pengembangan web, proses bisnis, dan transformasi digital.</p>
-            <div className="hero-coordinate">
-              <span>WAKTU SETEMPAT</span>
-              <LocalTime />
-              <span>KOTA BEKASI / JAWA BARAT</span>
-            </div>
           </div>
         </section>
 
@@ -398,11 +392,6 @@ function subscribeToLocalTime(listener: () => void) {
 
 function useLocalTime() {
   return useSyncExternalStore(subscribeToLocalTime, () => localTime, () => "");
-}
-
-function LocalTime() {
-  const time = useLocalTime();
-  return <strong>{time ? `${time} WIB` : "WIB"}</strong>;
 }
 
 function HeaderTime() {
