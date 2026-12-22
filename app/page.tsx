@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import {
   ArrowUpRight,
@@ -143,7 +143,7 @@ export default function Home() {
         <section className="hero section-pad">
           <div className="hero-meta">
             <span>PENGEMBANG WEB · DUKUNGAN PROSES BISNIS &amp; ERP · DESAIN UI/UX</span>
-            <span>PORTOFOLIO / 2026</span>
+            <span><HeaderTime /></span>
           </div>
           <div className="hero-main">
             <div className="hero-title-wrap">
@@ -362,22 +362,50 @@ export default function Home() {
   );
 }
 
+const localTimeFormatter = new Intl.DateTimeFormat("id-ID", {
+  timeZone: "Asia/Jakarta",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: false,
+});
+const localTimeListeners = new Set<() => void>();
+let localTime = "";
+let localTimeInterval: number | undefined;
+
+function updateLocalTime() {
+  const nextTime = localTimeFormatter.format(new Date());
+  if (nextTime === localTime) return;
+  localTime = nextTime;
+  localTimeListeners.forEach((listener) => listener());
+}
+
+function subscribeToLocalTime(listener: () => void) {
+  if (localTimeInterval === undefined) {
+    updateLocalTime();
+    localTimeInterval = window.setInterval(updateLocalTime, 1000);
+  }
+  localTimeListeners.add(listener);
+
+  return () => {
+    localTimeListeners.delete(listener);
+    if (localTimeListeners.size === 0 && localTimeInterval !== undefined) {
+      window.clearInterval(localTimeInterval);
+      localTimeInterval = undefined;
+    }
+  };
+}
+
+function useLocalTime() {
+  return useSyncExternalStore(subscribeToLocalTime, () => localTime, () => "");
+}
+
 function LocalTime() {
-  const [time, setTime] = useState("");
-
-  useEffect(() => {
-    const formatter = new Intl.DateTimeFormat("id-ID", {
-      timeZone: "Asia/Jakarta",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false,
-    });
-    const update = () => setTime(formatter.format(new Date()));
-    update();
-    const timer = window.setInterval(update, 1000);
-    return () => window.clearInterval(timer);
-  }, []);
-
+  const time = useLocalTime();
   return <strong>{time ? `${time} WIB` : "WIB"}</strong>;
+}
+
+function HeaderTime() {
+  const time = useLocalTime();
+  return <time>{time ? `${time} WIB` : "WIB"}</time>;
 }

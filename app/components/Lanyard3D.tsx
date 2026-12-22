@@ -183,16 +183,6 @@ function drawHeader(context: CanvasRenderingContext2D) {
   gradient.addColorStop(1, "#A67C52");
   context.fillStyle = gradient;
   context.fillRect(0, 0, TEX_W, 112);
-
-  roundedRect(context, (TEX_W - 160) / 2, 84, 160, 28, 14);
-  context.fillStyle = "#FFFFFF";
-  context.fill();
-
-  context.fillStyle = "#000000";
-  context.font = '900 18px "JetBrains Mono"';
-  context.textAlign = "center";
-  context.textBaseline = "middle";
-  spacedText(context, "EMPLOYEE ID", TEX_W / 2, 98, 2, "center");
 }
 
 function drawFront(
@@ -200,7 +190,6 @@ function drawFront(
   name: string,
   role: string,
   skills: string[],
-  idCode: string,
   photo: HTMLImageElement | null,
 ) {
   const context = canvas.getContext("2d");
@@ -312,11 +301,11 @@ function drawFront(
   roundedRect(context, 290, 886, 220, 6, 3);
   context.fill();
 
-  context.fillStyle = "#49351F";
-  context.font = '800 16px "JetBrains Mono"';
+  context.fillStyle = "#21170F";
+  context.font = '700 22px "JetBrains Mono"';
   spacedText(context, "POSITION", TEX_W / 2, 932, 2, "center");
 
-  const roleText = fittedLines(context, role.toUpperCase(), "Plus Jakarta Sans", 800, 34, 720, 2);
+  const roleText = fittedLines(context, role.toUpperCase(), "Oswald", 700, 46, 760, 1);
   context.fillStyle = "#000000";
   context.textAlign = "center";
   roleText.lines.forEach((line, index) => {
@@ -324,7 +313,7 @@ function drawFront(
   });
 
   const visibleSkills = skills.slice(0, 3);
-  context.font = '700 17px "JetBrains Mono"';
+  context.font = '700 20px "JetBrains Mono"';
   const tagWidths = visibleSkills.map((skill) => Math.min(220, context.measureText(skill.toUpperCase()).width + 28));
   const tagGap = 10;
   const totalTagWidth = tagWidths.reduce((sum, width) => sum + width, 0) + tagGap * Math.max(0, tagWidths.length - 1);
@@ -338,7 +327,7 @@ function drawFront(
     context.lineWidth = 2;
     context.stroke();
     context.fillStyle = "#000000";
-    context.font = '700 17px "JetBrains Mono"';
+    context.font = '700 20px "JetBrains Mono"';
     context.textAlign = "center";
     context.textBaseline = "middle";
     context.fillText(skill.toUpperCase(), tagX + width / 2, 1017);
@@ -586,7 +575,7 @@ function useLanyardTextures(name: string, role: string, skills: string[], idCode
       console.error("Unable to load one or more Lanyard3D fonts.", error);
     });
 
-    drawFront(frontCanvas, name, role, skills, idCode, null);
+    drawFront(frontCanvas, name, role, skills, null);
     drawBack(backCanvas, name, skills, idCode);
     drawBand(bandCanvas, name);
     void Promise.resolve().then(() => {
@@ -595,7 +584,7 @@ function useLanyardTextures(name: string, role: string, skills: string[], idCode
 
     void Promise.all([photoReady, fontReady]).then(([loadedPhoto]) => {
       if (disposed) return;
-      drawFront(frontCanvas, name, role, skills, idCode, loadedPhoto);
+      drawFront(frontCanvas, name, role, skills, loadedPhoto);
       drawBack(backCanvas, name, skills, idCode);
       drawBand(bandCanvas, name);
       front.needsUpdate = true;
