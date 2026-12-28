@@ -8,9 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const scrollRevealSelectors = [
-  ".section-heading",
   ".about-stat",
-  ".project-card",
   ".contact-email",
   ".contact-bottom",
   ".detail-facts",
