@@ -18,18 +18,20 @@ export default function SmoothScroll() {
       touchMultiplier: 1.35,
     });
 
+    // Keep Lenis and GSAP on the same animation clock so ScrollTrigger
+    // receives reliable scroll positions on desktop and touch-sized viewports.
     const updateScrollTrigger = () => ScrollTrigger.update();
-    lenis.on("scroll", updateScrollTrigger);
+    const raf = (time: number) => lenis.raf(time * 1000);
 
-    let frame = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      frame = requestAnimationFrame(raf);
-    };
-    frame = requestAnimationFrame(raf);
+    lenis.on("scroll", updateScrollTrigger);
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
+
+    const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 100);
 
     return () => {
-      cancelAnimationFrame(frame);
+      window.clearTimeout(refresh);
+      gsap.ticker.remove(raf);
       lenis.off("scroll", updateScrollTrigger);
       lenis.destroy();
     };
