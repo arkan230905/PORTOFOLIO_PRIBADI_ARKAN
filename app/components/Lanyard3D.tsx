@@ -1176,7 +1176,7 @@ export default function Lanyard3D({
     >
       <Canvas
         camera={{ position: [0, 0, 13], fov: 25 }}
-        dpr={[1, 1.5]}
+        dpr={2}
         frameloop={active ? "demand" : "never"}
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
         eventSource={coarsePointer ? undefined : typeof document === "undefined" ? undefined : document.body}

@@ -41,7 +41,6 @@ export default function CinematicMotion() {
       if (hero) {
         const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
         intro
-          .fromTo(".hero-kicker", { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7 })
           .fromTo(".hero-line", { yPercent: 115, rotate: 2, autoAlpha: 0 }, {
             yPercent: 0,
             rotate: 0,

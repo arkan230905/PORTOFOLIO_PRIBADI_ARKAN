@@ -34,10 +34,22 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <PortfolioDetailShell
-      eyebrow={`${project.number} / ${project.type}`}
       title={project.title}
       intro={project.description}
     >
+      {(project.slug === "siacloud" || project.slug === "simcost" || project.slug === "bistara" || project.slug === "pomn-2024") && (
+        <figure className="detail-project-cover">
+          <Image
+            src={project.coverImage}
+            alt={project.coverAlt}
+            fill
+            unoptimized
+            sizes="(max-width: 700px) 100vw, 86vw"
+            style={{ objectFit: "cover" }}
+          />
+        </figure>
+      )}
+
       <section className="detail-facts" aria-label="Informasi proyek">
         <div className="detail-fact">
           <span>PERAN</span>
@@ -83,42 +95,44 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </section>
 
       <section className="detail-gallery-section">
-        <div className="detail-section-heading">
-          <p className="eyebrow"><span className="eyebrow-dot" /> PILIHAN VISUAL</p>
-          <h2>Proses dan <em>dampak.</em></h2>
-          <p className="detail-gallery-intro">
-            Tangkapan layar aplikasi, prototipe, dan dokumentasi kegiatan yang menunjukkan
-            proses kerja proyek {project.title}.
-          </p>
-        </div>
-        <div className="project-gallery-grid">
-          {project.gallery.map((visual, index) => (
-            <figure className="project-gallery-card" key={visual.image}>
-              <a
-                className="project-gallery-image"
-                href={visual.image}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Perbesar: ${visual.caption}`}
-              >
-                <Image
-                  src={visual.image}
-                  alt={visual.alt}
-                  fill
-                  unoptimized
-                  sizes="(max-width: 700px) 100vw, 50vw"
-                  style={{ objectFit: visual.fit }}
-                />
-                <span className="project-gallery-expand" aria-hidden="true">↗</span>
-              </a>
-              <figcaption>
-                <span>{String(index + 1).padStart(2, "0")} / {String(project.gallery.length).padStart(2, "0")}</span>
-                <div>
-                  <strong>{visual.caption}</strong>
-                  <p>{visual.description}</p>
-                </div>
-              </figcaption>
-            </figure>
+        <div className="project-gallery-groups">
+          {project.gallerySections.map((gallerySection, sectionIndex) => (
+            <section className="project-gallery-group" key={gallerySection.title}>
+              <div className="detail-section-heading">
+                <p className="eyebrow"><span className="eyebrow-dot" /> BAGIAN {String(sectionIndex + 1).padStart(2, "0")}</p>
+                <h2>{gallerySection.title}</h2>
+                <p className="detail-gallery-intro">{gallerySection.description}</p>
+              </div>
+              <div className="project-gallery-grid">
+                {gallerySection.visuals.map((visual) => (
+                  <figure className="project-gallery-card" key={visual.image}>
+                    <a
+                      className="project-gallery-image"
+                      href={visual.image}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Perbesar: ${visual.caption}`}
+                    >
+                      <Image
+                        src={visual.image}
+                        alt={visual.alt}
+                        fill
+                        unoptimized
+                        sizes="(max-width: 700px) 100vw, 50vw"
+                        style={{ objectFit: visual.fit }}
+                      />
+                      <span className="project-gallery-expand" aria-hidden="true">↗</span>
+                    </a>
+                    <figcaption>
+                      <div>
+                        <strong>{visual.caption}</strong>
+                        <p>{visual.description}</p>
+                      </div>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       </section>

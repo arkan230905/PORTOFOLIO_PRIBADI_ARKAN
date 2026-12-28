@@ -8,18 +8,25 @@ const organizationRoles = [
     type: "KEPEMIMPINAN",
     documentation: [
       {
+        image: "/docs/images/photos/organization/organization-serasi-sponsor-head.png",
+        alt: "Foto Arkan sebagai Kepala Divisi Sponsor SERASI periode 2024/2025",
+        title: "Kepala Divisi Sponsor · SERASI 2024/2025",
+        description: "Dokumentasi peran sebagai Kepala Divisi Sponsor SERASI periode 2024/2025.",
+        fit: "contain",
+      },
+      {
         image: "/docs/images/photos/organization/organization-dazzling-journey.jpg",
         alt: "Panggung acara Dazzling Journey",
         title: "Dazzling Journey",
         description: "Dokumentasi kegiatan SERASI bertema “Chase Your Dream”.",
-        fit: "contain",
+        fit: "cover",
       },
       {
         image: "/docs/images/photos/organization/organization-serasi-team.jpg",
         alt: "Foto bersama tim SERASI",
         title: "Tim SERASI",
         description: "Foto bersama rekan satu tim dalam rangkaian kegiatan.",
-        fit: "contain",
+        fit: "cover",
       },
     ],
   },
@@ -50,25 +57,32 @@ const organizationRoles = [
   },
   {
     period: "AGU 2023 — JUL 2024",
-    title: "Wakil I Divisi Sponsor · SERASI",
+    title: "Wakil Kepala Divisi Sponsor I · SERASI",
     organization: "SERASI · Telkom University",
     description:
       "Mendukung negosiasi dan administrasi kerja sama sponsor serta menjaga komunikasi dengan mitra.",
     type: "KEMITRAAN",
     documentation: [
       {
+        image: "/docs/images/photos/organization/organization-serasi-sponsor-deputy.png",
+        alt: "Foto Arkan sebagai Wakil Kepala Divisi Sponsor I SERASI periode 2023/2024",
+        title: "Wakil Kepala Divisi Sponsor I · SERASI 2023/2024",
+        description: "Dokumentasi peran sebagai Wakil Kepala Divisi Sponsor I SERASI periode 2023/2024.",
+        fit: "contain",
+      },
+      {
         image: "/docs/images/photos/organization/organization-pirates-team.jpg",
         alt: "Foto tim SERASI di acara Tel-U Pirates",
         title: "Tim Tel-U Pirates",
         description: "Dokumentasi tim pada acara yang didukung SERASI.",
-        fit: "contain",
+        fit: "cover",
       },
       {
         image: "/docs/images/photos/organization/organization-pirates-performance.jpg",
         alt: "Pementasan pada acara Tel-U Pirates",
         title: "Pementasan acara",
         description: "Dokumentasi kegiatan Tel-U Pirates.",
-        fit: "contain",
+        fit: "cover",
       },
     ],
   },

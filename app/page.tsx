@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import {
   ArrowUpRight,
-  Asterisk,
   Github,
   FileText,
   Mail,
@@ -76,7 +75,6 @@ type OrganizationDocumentItem = {
   title: string;
   description: string;
   fit: "contain" | "cover";
-  aspectRatio?: "1 / 1" | "4 / 3";
   objectPosition?: "center" | "center top";
 };
 
@@ -85,10 +83,7 @@ function OrganizationDocuments({ items }: { items: readonly OrganizationDocument
     <div className="timeline-documents">
       {items.map((item) => (
         <figure className="timeline-document" key={item.image}>
-          <div
-            className="timeline-document-image"
-            style={{ aspectRatio: item.aspectRatio ?? "4 / 3" }}
-          >
+          <div className="timeline-document-image">
             <Image
               src={item.image}
               alt={item.alt}
@@ -140,13 +135,8 @@ export default function Home() {
 
       <main id="top">
         <section className="hero section-pad">
-          <div className="hero-meta">
-            <span>PORTOFOLIO PRIBADI · MUHAMMAD ARKAN ABIYYU</span>
-            <span><HeaderTime /></span>
-          </div>
           <div className="hero-main">
             <div className="hero-title-wrap">
-              <p className="hero-kicker"><Asterisk size={17} /> KUMPULAN KARYA, PROYEK, DAN PENGALAMAN SAYA</p>
               <h1 className="hero-title">
                 <span className="hero-line"><span>Muhammad</span></span>
                 <span className="hero-line hero-line-second"><em>Arkan</em></span>
@@ -160,6 +150,7 @@ export default function Home() {
                 name="Muhammad Arkan Abiyyu"
                 role="Business Process Improvement"
                 skills={HERO_SKILLS}
+                photoUrl="/docs/images/arkan-id-photo.jpeg"
               />
             </div>
           </div>
@@ -225,20 +216,34 @@ export default function Home() {
           </div>
           <div className="timeline">
             <Reveal className="timeline-item">
-              <span className="timeline-date">BATCH 2</span>
+              <span className="timeline-date">MAGANGHUB · BATCH 2</span>
               <div>
                 <h3>Business Process Improvement &amp; Internal Auditor</h3>
-                <p className="timeline-org">PT Amanah Mulia Niaga · MagangHub Batch 2</p>
-                <p>Menyusun SOP perusahaan, memastikan proses bisnis berjalan lancar, serta mengidentifikasi dan membantu menyelesaikan kendala dalam proses bisnis.</p>
+                <p className="timeline-org">PT Amanah Mulia Niaga</p>
+                <ul className="timeline-highlights">
+                  <li>Menyusun SOP perusahaan untuk membantu menstandarkan pelaksanaan proses kerja.</li>
+                  <li>Memantau kelancaran proses bisnis dan mengidentifikasi kendala yang menghambat kegiatan operasional.</li>
+                  <li>Membantu menindaklanjuti penyelesaian kendala agar proses bisnis tetap berjalan lancar.</li>
+                </ul>
               </div>
               <span className="timeline-type">MAGANG</span>
             </Reveal>
             <Reveal className="timeline-item">
               <span className="timeline-date">SEP 2025 — JUN 2026</span>
               <div>
-                <h3>Peserta Magang Pengembang Web</h3>
+                <h3>Web Developer Intern</h3>
                 <p className="timeline-org">Center of Excellence Economics of Advanced Digital Technology (CoE EADT) · Telkom University</p>
-                <p>Menganalisis kebutuhan, merancang, dan mengembangkan aplikasi web untuk proses bisnis manufaktur dan UMKM, termasuk SIMCOST dan BISTARA.</p>
+                <ul className="timeline-highlights">
+                  <li>Memegang tanggung jawab pengembangan SIMCOST dari analisis kebutuhan dan perancangan arsitektur hingga coding modul utama dan pengujian. Aplikasi berbasis Laravel dan MySQL ini mendukung pengelolaan biaya produksi dan HPP untuk sektor manufaktur dan UMKM.</li>
+                  <li>Membangun modul Biaya Bahan Baku (BBB), termasuk input biaya per produk, konversi otomatis kg/gram/liter/ml, dan perhitungan harga rata-rata berdasarkan histori pembelian.</li>
+                  <li>Mengembangkan modul Biaya Tenaga Kerja Langsung (BTKL) dengan master data pegawai, tarif per jam berdasarkan jabatan, dan kalkulasi biaya tenaga kerja otomatis.</li>
+                  <li>Merancang modul Biaya Overhead Produksi (BOP) dengan pengelolaan anggaran, pemantauan aktual terhadap anggaran, dan peringatan saat terjadi kelebihan anggaran.</li>
+                  <li>Mengembangkan fitur Harga Pokok Produksi (HPP), meliputi dasbor real-time, kalkulasi otomatis HPP = BBB + BTKL + BOP, dan analisis margin keuntungan per produk.</li>
+                  <li>Membangun transaksi produksi untuk memperbarui stok dari barang dalam proses (WIP) menjadi barang jadi, serta transaksi pembayaran beban dengan pembentukan jurnal akuntansi otomatis.</li>
+                  <li>Menerapkan metodologi Waterfall, pemodelan UML, dan pengujian kotak hitam (Black Box Testing) untuk memeriksa kesesuaian sistem dengan kebutuhan operasional.</li>
+                  <li>Mengembangkan 11 modul Admin/Pemilik BISTARA (Bisnis Nusantara), mencakup produk, kasir, pengiriman, pengeluaran kas, dan laporan keuangan; mempresentasikan aplikasi kepada Desa Karangpakuan, Sumedang.</li>
+                  <li>Berpartisipasi dalam pengabdian masyarakat berbasis teknologi melalui pelatihan media pembelajaran digital di SMKN 1 Garut dan pelatihan digitalisasi UMKM di SMKN 11 Bandung.</li>
+                </ul>
               </div>
               <span className="timeline-type">MAGANG</span>
             </Reveal>
@@ -354,47 +359,4 @@ export default function Home() {
       </footer>
     </>
   );
-}
-
-const localTimeFormatter = new Intl.DateTimeFormat("id-ID", {
-  timeZone: "Asia/Jakarta",
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-  hour12: false,
-});
-const localTimeListeners = new Set<() => void>();
-let localTime = "";
-let localTimeInterval: number | undefined;
-
-function updateLocalTime() {
-  const nextTime = localTimeFormatter.format(new Date());
-  if (nextTime === localTime) return;
-  localTime = nextTime;
-  localTimeListeners.forEach((listener) => listener());
-}
-
-function subscribeToLocalTime(listener: () => void) {
-  if (localTimeInterval === undefined) {
-    updateLocalTime();
-    localTimeInterval = window.setInterval(updateLocalTime, 1000);
-  }
-  localTimeListeners.add(listener);
-
-  return () => {
-    localTimeListeners.delete(listener);
-    if (localTimeListeners.size === 0 && localTimeInterval !== undefined) {
-      window.clearInterval(localTimeInterval);
-      localTimeInterval = undefined;
-    }
-  };
-}
-
-function useLocalTime() {
-  return useSyncExternalStore(subscribeToLocalTime, () => localTime, () => "");
-}
-
-function HeaderTime() {
-  const time = useLocalTime();
-  return <time>{time ? `${time} WIB` : "WIB"}</time>;
 }

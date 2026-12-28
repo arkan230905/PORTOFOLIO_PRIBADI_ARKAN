@@ -262,11 +262,6 @@ function ProjectCard({ project }: { project: Project }) {
           sizes="(max-width: 700px) 86vw, (max-width: 1452px) 42vw, 610px"
           unoptimized
         />
-        <div className="visual-topline">
-          <span>MUHAMMAD ARKAN ABIYYU / KARYA PILIHAN</span>
-          <span>{project.number} — 04</span>
-        </div>
-        <span className="visual-index">{project.number} / 04</span>
       </div>
       <div className="project-info">
         <div>

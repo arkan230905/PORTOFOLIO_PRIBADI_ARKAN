@@ -10,7 +10,6 @@ type OrganizationDocumentItem = {
   title: string;
   description: string;
   fit: "contain" | "cover";
-  aspectRatio?: "1 / 1" | "4 / 3";
   objectPosition?: "center" | "center top";
 };
 
@@ -19,10 +18,7 @@ function OrganizationDocuments({ items }: { items: readonly OrganizationDocument
     <div className="organization-document-grid">
       {items.map((item) => (
         <figure className="organization-document" key={item.image}>
-          <div
-            className="organization-document-image"
-            style={{ aspectRatio: item.aspectRatio ?? "4 / 3" }}
-          >
+          <div className="organization-document-image">
             <Image
               src={item.image}
               alt={item.alt}
@@ -45,7 +41,6 @@ function OrganizationDocuments({ items }: { items: readonly OrganizationDocument
 export default function OrganizationPage() {
   return (
     <PortfolioDetailShell
-      eyebrow="PENGALAMAN ORGANISASI"
       title="Kepemimpinan & kolaborasi."
       intro="Peran, kontribusi, dan dokumentasi kegiatan organisasi yang membentuk cara saya bekerja bersama tim."
     >
