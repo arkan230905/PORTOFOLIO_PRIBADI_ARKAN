@@ -352,3 +352,48 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Cinematic motion system — restrained warm editorial direction */
+html { scroll-padding-top: 92px; }
+body { overflow-x: clip; }
+.scroll-progress {
+  position: fixed;
+  z-index: 120;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  will-change: transform;
+}
+.page-curtain { will-change: transform; }
+.hero-line { isolation: isolate; }
+.ticker-track { will-change: transform; }
+.project-cover, .project-gallery-image img, .organization-document-image img,
+.timeline-document-image img { will-change: transform; }
+.project-card, .skill-card, .certificate-card, .timeline-item,
+.education-card, .project-gallery-card { backface-visibility: hidden; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .text-link, .organization-detail-link, .certificate-document,
+  .detail-page-navigation a, .back-top {
+    transition: color .25s ease, opacity .25s ease, transform .25s ease;
+  }
+  .text-link:hover, .organization-detail-link:hover,
+  .certificate-document:hover, .detail-page-navigation a:hover,
+  .back-top:hover { color: var(--accent); }
+  .project-gallery-image:hover img,
+  .organization-document-image:hover img,
+  .timeline-document-image:hover img { transform: scale(1.025); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { display: none; }
+  .ticker-track { animation: none !important; }
+  .hero-line > span, .hero-line > em { animation: none !important; }
+  .hero-star { animation: none !important; }
+}

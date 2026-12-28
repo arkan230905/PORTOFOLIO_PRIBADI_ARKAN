@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import SmoothScroll from "./components/SmoothScroll";
 import PageTransition from "./components/PageTransition";
+import CinematicMotion from "./components/CinematicMotion";
+import ScrollProgress from "./components/ScrollProgress";
 
 export const metadata: Metadata = {
   title: "Muhammad Arkan Abiyyu — Pengembang Web & Sistem Bisnis",
@@ -17,7 +19,9 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body>
+        <ScrollProgress />
         <SmoothScroll />
+        <CinematicMotion />
         <PageTransition>{children}</PageTransition>
       </body>
     </html>

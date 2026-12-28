@@ -19,30 +19,31 @@ export default function Reveal({
 
   useEffect(() => {
     const element = ref.current;
-    if (!element) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return;
+    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const ctx = gsap.context(() => {
+    const context = gsap.context(() => {
       gsap.fromTo(
         element,
-        { y: 42, opacity: 0 },
+        { y: 54, opacity: 0, filter: "blur(5px)", scale: 0.985 },
         {
           y: 0,
           opacity: 1,
-          duration: 1,
+          filter: "blur(0px)",
+          scale: 1,
+          duration: 1.05,
           delay,
           ease: "power3.out",
+          clearProps: "filter,transform",
           scrollTrigger: {
             trigger: element,
-            start: "top 88%",
+            start: "top 90%",
             once: true,
           },
         }
       );
     }, ref);
 
-    return () => ctx.revert();
+    return () => context.revert();
   }, [delay]);
 
   return (
