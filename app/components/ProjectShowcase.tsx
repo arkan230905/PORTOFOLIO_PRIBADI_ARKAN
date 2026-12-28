@@ -134,7 +134,8 @@ export default function ProjectShowcase() {
     return () => {
       window.clearInterval(autoScroll);
       if (resumeTimer !== undefined) window.clearTimeout(resumeTimer);
-      viewport.removeEventListener("scroll", handleScroll);\n      viewport.removeEventListener("pointerdown", pauseWhileInteracting);
+      viewport.removeEventListener("scroll", handleScroll);
+      viewport.removeEventListener("pointerdown", pauseWhileInteracting);
       window.removeEventListener("pointerup", resumeAfterIdle);
       window.removeEventListener("pointercancel", resumeAfterIdle);
       viewport.removeEventListener("wheel", resumeAfterIdle);
