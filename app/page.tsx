@@ -159,6 +159,7 @@ export default function Home() {
                 style={{ height: "100%", minHeight: 0 }}
                 name="Muhammad Arkan Abiyyu"
                 role="Business Process Improvement"
+                linkedinUrl="https://www.linkedin.com/in/muhammad-arkan-abiyyu/"
                 skills={HERO_SKILLS}
               />
             </div>
