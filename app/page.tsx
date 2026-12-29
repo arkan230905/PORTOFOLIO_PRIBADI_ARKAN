@@ -180,9 +180,6 @@ export default function Home() {
         </section>
 
         <section className="about-section section-pad" id="about">
-          <Reveal>
-            
-          </Reveal>
           <div className="about-grid">
             <Reveal className="about-statement">
               <h2>Menghubungkan kebutuhan bisnis dengan solusi digital yang <em>bermanfaat.</em></h2>
