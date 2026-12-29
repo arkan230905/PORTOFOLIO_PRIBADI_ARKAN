@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HistoryBackLink from "./HistoryBackLink";
 
 type PortfolioDetailShellProps = {
   title: string;
@@ -17,9 +18,9 @@ export default function PortfolioDetailShell({
         <Link className="brand" href="/" aria-label="Kembali ke beranda">
           MA<span>.</span>
         </Link>
-        <Link className="detail-header-return" href="/#projects">
+        <HistoryBackLink className="detail-header-return" href="/#projects">
           KEMBALI KE PORTOFOLIO <span aria-hidden="true">↗</span>
-        </Link>
+        </HistoryBackLink>
       </header>
       <main className="detail-main">
         <section className="detail-hero">
@@ -31,7 +32,7 @@ export default function PortfolioDetailShell({
       <footer className="detail-footer">
         <Link className="brand" href="/">MA<span>.</span></Link>
         <span>MUHAMMAD ARKAN ABIYYU · PORTOFOLIO</span>
-        <Link href="/">KEMBALI KE BERANDA ↑</Link>
+        <HistoryBackLink href="/">KEMBALI KE BERANDA ↑</HistoryBackLink>
       </footer>
     </>
   );

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import HistoryBackLink from "../../components/HistoryBackLink";
 import PortfolioDetailShell from "../../components/PortfolioDetailShell";
 import certificates from "../../data/certificates";
 
@@ -70,11 +71,11 @@ export default async function CertificatePage({ params }: CertificatePageProps) 
             <span>TANGGAL</span>
             <strong>{certificate.date}</strong>
           </div>
-          <Link href="/#education">← KEMBALI KE PENDIDIKAN &amp; SERTIFIKASI</Link>
+          <HistoryBackLink href="/#education">← KEMBALI KE PENDIDIKAN &amp; SERTIFIKASI</HistoryBackLink>
         </aside>
       </section>
       <nav className="detail-page-navigation" aria-label="Navigasi sertifikat">
-        <Link href="/#education">← SEMUA SERTIFIKAT</Link>
+        <HistoryBackLink href="/#education">← SEMUA SERTIFIKAT</HistoryBackLink>
         <Link href={`/certificates/${nextCertificate.slug}`}>
           SERTIFIKAT BERIKUTNYA <span aria-hidden="true">↗</span>
         </Link>

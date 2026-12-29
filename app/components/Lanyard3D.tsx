@@ -29,6 +29,7 @@ import {
   Vector3,
 } from "three";
 import type { Camera as ThreeCamera } from "three";
+import QRCode from "qrcode";
 
 const TEX_W = 800;
 const TEX_H = 1125;
@@ -37,6 +38,10 @@ const BAND_W = 2048;
 const BAND_H = 256;
 const RIBBON_HALF = 0.12;
 const RIBBON_SEGMENTS = 16;
+const RIBBON_CLASP_INSERTION = 0.17;
+const RIBBON_FRONT_OFFSET = 0.06;
+const RIBBON_CLASP_FRONT_LENGTH = 0.12;
+const CARD_FLIP_DURATION = 0.65;
 const CARD_WIDTH = 1.6;
 const CARD_HEIGHT = 2.25;
 const CARD_DEPTH = 0.03;
@@ -63,6 +68,7 @@ type CardTextures = {
 export interface Lanyard3DProps {
   name: string;
   role: string;
+  linkedinUrl: string;
   skills?: string[];
   idCode?: string;
   photoUrl?: string;
@@ -228,7 +234,7 @@ function drawFront(
   const photoX = 180;
   const photoY = 150;
   const photoW = 440;
-  const photoH = 560;
+  const photoH = 530;
   
   // Draw photo border - COKLAT TUA
   context.strokeStyle = "#8B6F47";
@@ -285,12 +291,20 @@ function drawFront(
     context.stroke();
   }
 
-  const nameText = fittedLines(context, name.toUpperCase(), "Oswald", 800, 60, 740, 2);
+  const nameText = fittedLines(context, name.toUpperCase(), "Oswald", 800, 56, 660, 2);
   context.fillStyle = "#000000";
   context.textAlign = "center";
   context.textBaseline = "alphabetic";
+  const nameLineHeight = nameText.size + 6;
+  const nameStartY = 770 - ((nameText.lines.length - 1) * nameLineHeight) / 2;
+  const nameLastBaseline = nameStartY + (nameText.lines.length - 1) * nameLineHeight;
+  const dividerY = nameLastBaseline + 34;
+  const positionY = dividerY + 42;
+  const roleY = positionY + 46;
+  const skillTagY = roleY + 50;
+  const progressY = skillTagY + 82;
   nameText.lines.forEach((line, index) => {
-    context.fillText(line, TEX_W / 2, 790 + index * (nameText.size + 2));
+    context.fillText(line, TEX_W / 2, nameStartY + index * nameLineHeight);
   });
 
   const divider = context.createLinearGradient(290, 0, 510, 0);
@@ -298,50 +312,50 @@ function drawFront(
   divider.addColorStop(0.5, "#8B6F47");
   divider.addColorStop(1, "#A67C52");
   context.fillStyle = divider;
-  roundedRect(context, 290, 886, 220, 6, 3);
+  roundedRect(context, 290, dividerY, 220, 6, 3);
   context.fill();
 
   context.fillStyle = "#21170F";
-  context.font = '700 22px "JetBrains Mono"';
-  spacedText(context, "POSITION", TEX_W / 2, 932, 2, "center");
+  context.font = '700 18px "JetBrains Mono"';
+  spacedText(context, "POSITION", TEX_W / 2, positionY, 2, "center");
 
-  const roleText = fittedLines(context, role.toUpperCase(), "Oswald", 700, 46, 760, 1);
+  const roleText = fittedLines(context, role.toUpperCase(), "Oswald", 700, 40, 740, 1);
   context.fillStyle = "#000000";
   context.textAlign = "center";
   roleText.lines.forEach((line, index) => {
-    context.fillText(line, TEX_W / 2, 974 + index * (roleText.size + 3));
+    context.fillText(line, TEX_W / 2, roleY + index * (roleText.size + 3));
   });
 
   const visibleSkills = skills.slice(0, 3);
-  context.font = '700 20px "JetBrains Mono"';
-  const tagWidths = visibleSkills.map((skill) => Math.min(220, context.measureText(skill.toUpperCase()).width + 28));
-  const tagGap = 10;
+  context.font = '700 18px "JetBrains Mono"';
+  const tagWidths = visibleSkills.map((skill) => Math.min(220, context.measureText(skill.toUpperCase()).width + 26));
+  const tagGap = 12;
   const totalTagWidth = tagWidths.reduce((sum, width) => sum + width, 0) + tagGap * Math.max(0, tagWidths.length - 1);
   let tagX = (TEX_W - totalTagWidth) / 2;
   visibleSkills.forEach((skill, index) => {
     const width = tagWidths[index];
-    roundedRect(context, tagX, 1000, width, 34, 17);
+    roundedRect(context, tagX, skillTagY, width, 32, 16);
     context.fillStyle = "#F5F5F5";
     context.fill();
     context.strokeStyle = "#8B6F47";
     context.lineWidth = 2;
     context.stroke();
     context.fillStyle = "#000000";
-    context.font = '700 20px "JetBrains Mono"';
+    context.font = '700 18px "JetBrains Mono"';
     context.textAlign = "center";
     context.textBaseline = "middle";
-    context.fillText(skill.toUpperCase(), tagX + width / 2, 1017);
+    context.fillText(skill.toUpperCase(), tagX + width / 2, skillTagY + 16);
     tagX += width + tagGap;
   });
 
-  const progress = context.createLinearGradient(0, 0, 240, 0);
+  const progress = context.createLinearGradient(0, 0, 160, 0);
   progress.addColorStop(0, "#7D5F3B");
   progress.addColorStop(0.5, "#8B6F47");
   progress.addColorStop(1, "#A67C52");
-  roundedRect(context, 522, 1077, 240, 18, 9);
+  roundedRect(context, 320, progressY, 160, 10, 5);
   context.fillStyle = "#E8DDCB";
   context.fill();
-  roundedRect(context, 522, 1077, 192, 18, 9);
+  roundedRect(context, 320, progressY, 128, 10, 5);
   context.fillStyle = progress;
   context.fill();
   context.restore();
@@ -349,9 +363,10 @@ function drawFront(
 
 function drawBack(
   canvas: HTMLCanvasElement,
-  name: string,
   skills: string[],
   idCode: string,
+  qrCanvas: HTMLCanvasElement | null,
+  qrError: boolean,
 ) {
   const context = canvas.getContext("2d");
   if (!context) return;
@@ -401,47 +416,34 @@ function drawBack(
 
   drawHeader(context);
 
-  context.beginPath();
-  context.arc(TEX_W / 2, 400, 176, 0, Math.PI * 2);
-  context.strokeStyle = "rgba(255, 215, 0, 0.9)";
-  context.lineWidth = 5;
-  context.stroke();
-  context.beginPath();
-  context.arc(TEX_W / 2, 400, 150, 0, Math.PI * 2);
-  context.strokeStyle = "#8B6F47";
-  context.lineWidth = 10;
-  context.stroke();
-
+  const qrSize = 460;
+  const qrX = (TEX_W - qrSize) / 2;
+  const qrY = 170;
   context.fillStyle = "#FFFFFF";
-  context.font = '900 150px "Oswald"';
-  context.textAlign = "center";
-  context.textBaseline = "middle";
-  context.fillText(name.replace(/\s+/g, "").slice(0, 2).toUpperCase(), TEX_W / 2, 400);
-
-  const nameText = fittedLines(context, name.toUpperCase(), "Oswald", 800, 60, 740, 2);
-  context.fillStyle = "#FFFFFF";
-  context.textAlign = "center";
-  context.textBaseline = "alphabetic";
-  nameText.lines.forEach((line, index) => {
-    context.fillText(line, TEX_W / 2, 692 + index * (nameText.size + 2));
-  });
+  roundedRect(context, qrX - 12, qrY - 12, qrSize + 24, qrSize + 24, 12);
+  context.fill();
+  if (qrCanvas) {
+    context.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
+  } else {
+    context.fillStyle = "#000000";
+    context.font = '700 15px "JetBrains Mono"';
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.fillText(qrError ? "QR ERROR" : "LOADING QR", TEX_W / 2, qrY + qrSize / 2);
+  }
 
   context.fillStyle = "#F5D991";
   context.font = '800 22px "JetBrains Mono"';
-  spacedText(context, skills.join("  •  ").toUpperCase(), TEX_W / 2, 850, 3, "center");
+  spacedText(context, skills.join("  •  ").toUpperCase(), TEX_W / 2, 810, 3, "center");
 
-  let seed = 7;
-  const nextRandom = () => {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    return seed / 0x100000000;
-  };
-  let barcodeX = 105;
-  context.fillStyle = "#FFFFFF";
-  while (barcodeX < 695) {
-    const barWidth = 3 + Math.floor(nextRandom() * 9);
-    context.fillRect(barcodeX, 900, Math.min(barWidth, 695 - barcodeX), 90);
-    barcodeX += barWidth + 4 + Math.floor(nextRandom() * 5);
-  }
+  context.fillStyle = "#F5D991";
+  context.font = '700 16px "JetBrains Mono"';
+  const qrLabel = qrError
+    ? "LINKEDIN QR UNAVAILABLE"
+    : qrCanvas
+      ? "SCAN TO OPEN LINKEDIN"
+      : "PREPARING LINKEDIN QR";
+  spacedText(context, qrLabel, TEX_W / 2, 670, 2, "center");
 
   context.fillStyle = "#FFFFFF";
   context.font = '800 18px "JetBrains Mono"';
@@ -532,7 +534,14 @@ function configureTexture(texture: CanvasTexture, repeat = false) {
   texture.needsUpdate = true;
 }
 
-function useLanyardTextures(name: string, role: string, skills: string[], idCode: string, photoUrl: string) {
+function useLanyardTextures(
+  name: string,
+  role: string,
+  skills: string[],
+  idCode: string,
+  photoUrl: string,
+  linkedinUrl: string,
+) {
   const [textures, setTextures] = useState<CardTextures | null>(null);
 
   useEffect(() => {
@@ -554,6 +563,20 @@ function useLanyardTextures(name: string, role: string, skills: string[], idCode
     configureTexture(band, true);
 
     let disposed = false;
+    const qrReady = new Promise<{ canvas: HTMLCanvasElement | null; error: Error | null }>((resolve) => {
+      const qrCanvas = document.createElement("canvas");
+      QRCode.toCanvas(
+        qrCanvas,
+        linkedinUrl,
+        {
+          errorCorrectionLevel: "H",
+          margin: 2,
+          width: 512,
+          color: { dark: "#000000", light: "#FFFFFF" },
+        },
+        (error) => resolve({ canvas: error ? null : qrCanvas, error: error ?? null }),
+      );
+    });
     const photo = new Image();
     photo.crossOrigin = "anonymous";
     const photoReady = new Promise<HTMLImageElement | null>((resolve) => {
@@ -576,20 +599,22 @@ function useLanyardTextures(name: string, role: string, skills: string[], idCode
     });
 
     drawFront(frontCanvas, name, role, skills, null);
-    drawBack(backCanvas, name, skills, idCode);
+    drawBack(backCanvas, skills, idCode, null, false);
     drawBand(bandCanvas, name);
     void Promise.resolve().then(() => {
       if (!disposed) setTextures({ front, back, band });
     });
 
-    void Promise.all([photoReady, fontReady]).then(([loadedPhoto]) => {
+    void Promise.all([photoReady, fontReady, qrReady]).then(([loadedPhoto, , qr]) => {
       if (disposed) return;
+      if (qr.error) console.error("Unable to generate LinkedIn QR code for ID card.", qr.error);
       drawFront(frontCanvas, name, role, skills, loadedPhoto);
-      drawBack(backCanvas, name, skills, idCode);
+      drawBack(backCanvas, skills, idCode, qr.canvas, Boolean(qr.error));
       drawBand(bandCanvas, name);
       front.needsUpdate = true;
       back.needsUpdate = true;
       band.needsUpdate = true;
+      setTextures({ front, back, band });
     });
 
     return () => {
@@ -600,7 +625,7 @@ function useLanyardTextures(name: string, role: string, skills: string[], idCode
       back.dispose();
       band.dispose();
     };
-  }, [idCode, name, photoUrl, role, skills]);
+  }, [idCode, linkedinUrl, name, photoUrl, role, skills]);
 
   return textures;
 }
@@ -638,6 +663,63 @@ function IDCard({
   const activePointerIdRef = useRef<number | null>(null);
   const dragOffset = useRef(new Vector3());
   const pointerCaptureTarget = useRef<HTMLElement | null>(null);
+  const flipAnimationRef = useRef<{ from: Quaternion; to: Quaternion; elapsed: number } | null>(null);
+  const showingBackRef = useRef(false);
+  const flipOrientationRef = useRef(new Quaternion());
+
+  const onDoubleClick = useCallback((event: ThreeEvent<MouseEvent>) => {
+    const body = bodyRef.current;
+    if (!body || draggingRef.current || flipAnimationRef.current) return;
+
+    event.stopPropagation();
+    const currentRotation = body.rotation();
+    const from = new Quaternion(
+      currentRotation.x,
+      currentRotation.y,
+      currentRotation.z,
+      currentRotation.w,
+    );
+    const turn = new Quaternion().setFromAxisAngle(
+      new Vector3(0, 1, 0),
+      showingBackRef.current ? -Math.PI : Math.PI,
+    );
+    flipAnimationRef.current = {
+      from,
+      to: from.clone().multiply(turn).normalize(),
+      elapsed: 0,
+    };
+    body.setLinvel({ x: 0, y: 0, z: 0 }, true);
+    body.setAngvel({ x: 0, y: 0, z: 0 }, true);
+    onRelease(new Vector3());
+    onBodyTypeChange("kinematicPosition");
+    invalidate();
+  }, [bodyRef, invalidate, onBodyTypeChange, onRelease]);
+
+  useFrame((_, delta) => {
+    const animation = flipAnimationRef.current;
+    const body = bodyRef.current;
+    if (!animation || !body) return;
+
+    animation.elapsed = Math.min(animation.elapsed + delta, CARD_FLIP_DURATION);
+    const progress = animation.elapsed / CARD_FLIP_DURATION;
+    const easedProgress = progress * progress * (3 - 2 * progress);
+    const rotation = flipOrientationRef.current.slerpQuaternions(
+      animation.from,
+      animation.to,
+      easedProgress,
+    );
+    body.setNextKinematicRotation(rotation);
+    invalidate();
+
+    if (progress === 1) {
+      body.setRotation(animation.to, true);
+      body.setLinvel({ x: 0, y: 0, z: 0 }, true);
+      body.setAngvel({ x: 0, y: 0, z: 0 }, true);
+      showingBackRef.current = !showingBackRef.current;
+      flipAnimationRef.current = null;
+      onBodyTypeChange("dynamic");
+    }
+  });
 
   const onPointerOver = useCallback(() => onHoverChange(true), [onHoverChange]);
   const onPointerOut = useCallback(() => {
@@ -645,6 +727,10 @@ function IDCard({
   }, [onHoverChange]);
 
   const onPointerDown = useCallback((event: ThreeEvent<PointerEvent>) => {
+    if (flipAnimationRef.current) {
+      event.stopPropagation();
+      return;
+    }
     const point = pointerOnZeroPlane(event.pointer, camera);
     const body = bodyRef.current;
     if (!point || !body) return;
@@ -732,6 +818,7 @@ function IDCard({
     <group
       onPointerOver={onPointerOver}
       onPointerOut={onPointerOut}
+      onDoubleClick={onDoubleClick}
       onPointerDown={onPointerDown}
       onPointerUp={stopDragging}
       onPointerCancel={stopDragging}
@@ -765,13 +852,18 @@ function IDCard({
         />
       </mesh>
 
-      <RoundedBox args={[0.32, 0.26, 0.07]} radius={0.05} smoothness={5} position={[0, 1.33, 0.055]}>
+      <RoundedBox args={[0.06, 0.28, 0.16]} radius={0.025} smoothness={5} position={[-0.16, 1.33, 0]}>
         <meshStandardMaterial color="#111318" roughness={0.4} metalness={0.15} />
       </RoundedBox>
-      <mesh position={[0, 1.37, 0.095]}>
-        <boxGeometry args={[0.34, 0.035, 0.08]} />
-        <meshStandardMaterial color="#C6CBD0" metalness={0.85} roughness={0.22} />
-      </mesh>
+      <RoundedBox args={[0.06, 0.28, 0.16]} radius={0.025} smoothness={5} position={[0.16, 1.33, 0]}>
+        <meshStandardMaterial color="#111318" roughness={0.4} metalness={0.15} />
+      </RoundedBox>
+      <RoundedBox args={[0.38, 0.28, 0.05]} radius={0.025} smoothness={5} position={[0, 1.33, 0.075]}>
+        <meshStandardMaterial color="#111318" roughness={0.4} metalness={0.15} />
+      </RoundedBox>
+      <RoundedBox args={[0.38, 0.28, 0.05]} radius={0.025} smoothness={5} position={[0, 1.33, -0.075]}>
+        <meshStandardMaterial color="#111318" roughness={0.4} metalness={0.15} />
+      </RoundedBox>
       <mesh position={[0, 1.09, 0.075]}>
         <torusGeometry args={[0.1, 0.015, 12, 40]} />
         <meshStandardMaterial color="#D9DDE1" metalness={0.9} roughness={0.18} />
@@ -842,6 +934,7 @@ function LanyardRibbon({ bodies, texture }: { bodies: RopeBodies; texture: Canva
     tangent: new Vector3(),
     point: new Vector3(),
     offset: new Vector3(),
+    ribbonEnd: new Vector3(),
     quaternion: new Quaternion(),
   }), []);
 
@@ -858,19 +951,25 @@ function LanyardRibbon({ bodies, texture }: { bodies: RopeBodies; texture: Canva
     const j2 = j2Body.translation();
     const j3 = j3Body.translation();
     const cardRotation = cardBody.rotation();
-    controlPoints[0].set(j3.x, j3.y, j3.z);
     controlPoints[1].set(j2.x, j2.y, j2.z);
     controlPoints[2].set(j1.x, j1.y, j1.z);
     controlPoints[3].set(anchor.x, anchor.y, anchor.z);
-    curve.updateArcLengths();
     temporaries.quaternion.set(cardRotation.x, cardRotation.y, cardRotation.z, cardRotation.w);
     temporaries.cardX.set(1, 0, 0).applyQuaternion(temporaries.quaternion);
+    temporaries.ribbonEnd
+      .set(0, -RIBBON_CLASP_INSERTION, 0)
+      .applyQuaternion(temporaries.quaternion)
+      .add(temporaries.point.set(j3.x, j3.y, j3.z));
+    controlPoints[0].copy(temporaries.ribbonEnd);
+    curve.updateArcLengths();
 
     const positionAttribute = geometry.getAttribute("position") as BufferAttribute;
     for (let index = 0; index <= RIBBON_SEGMENTS; index += 1) {
       const t = index / RIBBON_SEGMENTS;
       temporaries.point.copy(curve.getPointAt(t));
       temporaries.tangent.copy(curve.getTangentAt(t)).normalize();
+      const claspBlend = Math.max(0, 1 - t / RIBBON_CLASP_FRONT_LENGTH);
+      const depthOffset = RIBBON_FRONT_OFFSET * (1 - claspBlend);
       const k = (1 - t) * (1 - t);
       temporaries.side.copy(temporaries.worldX).lerp(temporaries.cardX, k);
       temporaries.side.addScaledVector(temporaries.tangent, -temporaries.side.dot(temporaries.tangent)).normalize();
@@ -884,7 +983,7 @@ function LanyardRibbon({ bodies, texture }: { bodies: RopeBodies; texture: Canva
           vertexIndex,
           temporaries.point.x + temporaries.offset.x,
           temporaries.point.y + temporaries.offset.y,
-          temporaries.point.z + temporaries.offset.z + 0.06,
+          temporaries.point.z + temporaries.offset.z + depthOffset,
         );
       }
     }
@@ -1029,10 +1128,12 @@ function LanyardScene({
       } else {
         quietTimeRef.current = 0;
       }
-      if (quietTimeRef.current > 1.2 && !card.isSleeping() && Math.abs(rotationY) > 0.015) {
+      const rotationYTarget = Math.round(rotationY / Math.PI) * Math.PI;
+      const rotationYError = rotationY - rotationYTarget;
+      if (quietTimeRef.current > 1.2 && !card.isSleeping() && Math.abs(rotationYError) > 0.015) {
         card.setAngvel({
           x: angularVelocity.x,
-          y: -rotationY * 0.08,
+          y: -rotationYError * 0.08,
           z: angularVelocity.z,
         }, true);
       }
@@ -1092,6 +1193,7 @@ function LanyardScene({
 export default function Lanyard3D({
   name,
   role,
+  linkedinUrl,
   skills = DEFAULT_SKILLS,
   idCode = "TFN-2026",
   photoUrl = DEFAULT_PHOTO_URL,
@@ -1106,7 +1208,7 @@ export default function Lanyard3D({
   const previousBodyStyles = useRef({ cursor: "", userSelect: "" });
   const safeSkills = useMemo(() => skills.slice(0, 3), [skills]);
 
-  const textures = useLanyardTextures(name, role, safeSkills, idCode, photoUrl);
+  const textures = useLanyardTextures(name, role, safeSkills, idCode, photoUrl, linkedinUrl);
 
   useEffect(() => {
     const root = rootRef.current;

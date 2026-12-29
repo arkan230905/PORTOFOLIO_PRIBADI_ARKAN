@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import HistoryBackLink from "../../components/HistoryBackLink";
 import PortfolioDetailShell from "../../components/PortfolioDetailShell";
 import projects from "../../data/projects";
 
@@ -138,7 +139,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </section>
 
       <nav className="detail-page-navigation" aria-label="Navigasi proyek">
-        <Link href="/#projects">← KEMBALI KE SEMUA PROYEK</Link>
+        <HistoryBackLink href="/#projects">← KEMBALI KE SEMUA PROYEK</HistoryBackLink>
         <Link href={`/projects/${nextProject.slug}`}>
           PROYEK BERIKUTNYA · {nextProject.title} <span aria-hidden="true">↗</span>
         </Link>

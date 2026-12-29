@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import projects, { type Project } from "../data/projects";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -278,14 +279,14 @@ function ProjectCard({ project }: { project: Project }) {
           </ul>
           <div className="tag-list">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
         </div>
-        <a
+        <Link
           href={`/projects/${project.slug}`}
           className="project-link"
           aria-label={`Lihat halaman dokumentasi ${project.title}`}
           title={`Dokumentasi ${project.title}`}
         >
           <ArrowUpRight size={22} />
-        </a>
+        </Link>
       </div>
     </article>
   );

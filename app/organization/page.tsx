@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import PortfolioDetailShell from "../components/PortfolioDetailShell";
+import HistoryBackLink from "../components/HistoryBackLink";
 import { organizationActivities, organizationRoles } from "../data/organization";
 
 type OrganizationDocumentItem = {
@@ -81,7 +82,7 @@ export default function OrganizationPage() {
       </section>
 
       <nav className="detail-page-navigation">
-        <Link href="/#organization"><ArrowLeft size={14} /> KEMBALI KE PENGALAMAN</Link>
+        <HistoryBackLink href="/#organization"><ArrowLeft size={14} /> KEMBALI KE PENGALAMAN</HistoryBackLink>
         <Link href="/#certificates">SERTIFIKAT <ArrowUpRight size={14} /></Link>
       </nav>
     </PortfolioDetailShell>

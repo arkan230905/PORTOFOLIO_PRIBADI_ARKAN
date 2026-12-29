@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   Github,
   FileText,
+  Linkedin,
   Mail,
   MapPin,
   Menu,
@@ -14,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 import Reveal from "./components/Reveal";
 import ProjectShowcase from "./components/ProjectShowcase";
 import Lanyard3D from "./components/Lanyard3D";
@@ -30,6 +32,7 @@ const navItems = [
   ["Kontak", "#contact"],
 ];
 const HERO_SKILLS = ["BPI", "Internal Audit", "SOP"];
+const LINKEDIN_URL = "https://www.linkedin.com/in/muhammad-arkan-abiyyu-60992129a/";
 
 const skills = [
   {
@@ -149,6 +152,7 @@ export default function Home() {
                 style={{ height: "100%", minHeight: 0 }}
                 name="Muhammad Arkan Abiyyu"
                 role="Business Process Improvement"
+                linkedinUrl={LINKEDIN_URL}
                 skills={HERO_SKILLS}
                 photoUrl="/docs/images/arkan-id-photo.jpeg"
               />
@@ -170,9 +174,6 @@ export default function Home() {
         </section>
 
         <section className="about-section section-pad" id="about">
-          <Reveal>
-            <p className="eyebrow"><span className="eyebrow-dot" /> 01 / TENTANG SAYA</p>
-          </Reveal>
           <div className="about-grid">
             <Reveal className="about-statement">
               <h2>Menghubungkan kebutuhan bisnis dengan solusi digital yang <em>bermanfaat.</em></h2>
@@ -318,7 +319,7 @@ export default function Home() {
                 <h3>{certificate.title}</h3>
                 <p>{certificate.issuer}</p>
                 {certificate.date && <time>{certificate.date}</time>}
-                <a
+                <Link
                   className="certificate-document"
                   href={`/certificates/${certificate.slug}`}
                   aria-label={`Lihat dokumentasi sertifikat ${certificate.title}`}
@@ -326,7 +327,7 @@ export default function Home() {
                   <FileText size={13} />
                   <span>Lihat sertifikat</span>
                   <ArrowUpRight size={13} />
-                </a>
+                </Link>
               </Reveal>
             ))}
           </div>
@@ -345,6 +346,7 @@ export default function Home() {
               <a href="tel:+62895619859193"><Phone size={15} /> 0895 6198 59193</a>
               <span><MapPin size={15} /> Kota Bekasi, Jawa Barat</span>
               <a href="https://github.com/arkan230905" target="_blank" rel="noreferrer"><Github size={15} /> GITHUB <ArrowUpRight size={13} /></a>
+              <a href={LINKEDIN_URL} target="_blank" rel="noreferrer"><Linkedin size={15} /> LINKEDIN <ArrowUpRight size={13} /></a>
               <a href="mailto:arkan230905@gmail.com"><Mail size={15} /> SUREL <ArrowUpRight size={13} /></a>
             </div>
           </div>
