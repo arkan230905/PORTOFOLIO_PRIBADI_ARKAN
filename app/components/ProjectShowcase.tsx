@@ -214,7 +214,6 @@ export default function ProjectShowcase() {
     <section className="projects-section section-pad" id="projects" ref={sectionRef}>
       <div className="section-heading">
         <div>
-          <p className="eyebrow"><span className="eyebrow-dot" /> 03 / PROYEK UNGGULAN</p>
           <h2 className="section-title">Gagasan menjadi <em>dampak.</em></h2>
         </div>
         <p className="section-aside">Empat proyek di bidang sistem bisnis, manufaktur, desain, dan pembelajaran digital.</p>

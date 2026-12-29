@@ -1,13 +1,14 @@
 import Link from "next/link";
-import HistoryBackLink from "./HistoryBackLink";
 
 type PortfolioDetailShellProps = {
+  eyebrow?: string;
   title: string;
   intro: string;
   children: React.ReactNode;
 };
 
 export default function PortfolioDetailShell({
+  eyebrow,
   title,
   intro,
   children,
@@ -18,12 +19,13 @@ export default function PortfolioDetailShell({
         <Link className="brand" href="/" aria-label="Kembali ke beranda">
           MA<span>.</span>
         </Link>
-        <HistoryBackLink className="detail-header-return" href="/#projects">
+        <Link className="detail-header-return" href="/#projects">
           KEMBALI KE PORTOFOLIO <span aria-hidden="true">↗</span>
-        </HistoryBackLink>
+        </Link>
       </header>
       <main className="detail-main">
         <section className="detail-hero">
+          {eyebrow && <p className="eyebrow"><span className="eyebrow-dot" /> {eyebrow}</p>}
           <h1>{title}</h1>
           <p>{intro}</p>
         </section>
@@ -32,7 +34,7 @@ export default function PortfolioDetailShell({
       <footer className="detail-footer">
         <Link className="brand" href="/">MA<span>.</span></Link>
         <span>MUHAMMAD ARKAN ABIYYU · PORTOFOLIO</span>
-        <HistoryBackLink href="/">KEMBALI KE BERANDA ↑</HistoryBackLink>
+        <Link href="/">KEMBALI KE BERANDA ↑</Link>
       </footer>
     </>
   );
