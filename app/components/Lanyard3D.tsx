@@ -565,9 +565,19 @@ function useLanyardTextures(
     let disposed = false;
     const qrReady = new Promise<{ canvas: HTMLCanvasElement | null; error: Error | null }>((resolve) => {
       const qrCanvas = document.createElement("canvas");
+      const safeLinkedinUrl = linkedinUrl?.trim();
+
+      if (!safeLinkedinUrl) {
+        resolve({
+          canvas: null,
+          error: new Error("LinkedIn URL is not configured."),
+        });
+        return;
+      }
+
       QRCode.toCanvas(
         qrCanvas,
-        linkedinUrl,
+        safeLinkedinUrl,
         {
           errorCorrectionLevel: "H",
           margin: 2,
