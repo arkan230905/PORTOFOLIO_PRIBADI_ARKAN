@@ -4,7 +4,6 @@ import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import {
   ArrowUpRight,
-  Asterisk,
   Github,
   FileText,
   Mail,
@@ -140,13 +139,8 @@ export default function Home() {
 
       <main id="top">
         <section className="hero section-pad">
-          <div className="hero-meta">
-            <span>PORTOFOLIO PRIBADI · MUHAMMAD ARKAN ABIYYU</span>
-            <span><HeaderTime /></span>
-          </div>
           <div className="hero-main">
             <div className="hero-title-wrap">
-              <p className="hero-kicker"><Asterisk size={17} /> KUMPULAN KARYA, PROYEK, DAN PENGALAMAN SAYA</p>
               <h1 className="hero-title">
                 <span className="hero-line"><span>Muhammad</span></span>
                 <span className="hero-line hero-line-second"><em>Arkan</em></span>
@@ -162,6 +156,7 @@ export default function Home() {
                 linkedinUrl="https://www.linkedin.com/in/muhammad-arkan-abiyyu/"
                 skills={HERO_SKILLS}
               />
+              <div className="hero-clock"><HeaderTime /></div>
             </div>
           </div>
           <div className="hero-bottom">

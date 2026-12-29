@@ -940,12 +940,15 @@ function LanyardRibbon({ bodies, texture }: { bodies: RopeBodies; texture: Canva
   const temporaries = useMemo(() => ({
     side: new Vector3(),
     worldX: new Vector3(1, 0, 0),
-    cardX: new Vector3(1, 0, 0),
+    worldZ: new Vector3(0, 0, 1),
     tangent: new Vector3(),
+    previousTangent: new Vector3(),
+    previousSide: new Vector3(),
     point: new Vector3(),
     offset: new Vector3(),
     ribbonEnd: new Vector3(),
     quaternion: new Quaternion(),
+    frameRotation: new Quaternion(),
   }), []);
 
   useFrame(() => {
@@ -965,7 +968,6 @@ function LanyardRibbon({ bodies, texture }: { bodies: RopeBodies; texture: Canva
     controlPoints[2].set(j1.x, j1.y, j1.z);
     controlPoints[3].set(anchor.x, anchor.y, anchor.z);
     temporaries.quaternion.set(cardRotation.x, cardRotation.y, cardRotation.z, cardRotation.w);
-    temporaries.cardX.set(1, 0, 0).applyQuaternion(temporaries.quaternion);
     temporaries.ribbonEnd
       .set(0, -RIBBON_CLASP_INSERTION, 0)
       .applyQuaternion(temporaries.quaternion)
@@ -980,10 +982,32 @@ function LanyardRibbon({ bodies, texture }: { bodies: RopeBodies; texture: Canva
       temporaries.tangent.copy(curve.getTangentAt(t)).normalize();
       const claspBlend = Math.max(0, 1 - t / RIBBON_CLASP_FRONT_LENGTH);
       const depthOffset = RIBBON_FRONT_OFFSET * (1 - claspBlend);
-      const k = (1 - t) * (1 - t);
-      temporaries.side.copy(temporaries.worldX).lerp(temporaries.cardX, k);
-      temporaries.side.addScaledVector(temporaries.tangent, -temporaries.side.dot(temporaries.tangent)).normalize();
-      if (temporaries.side.lengthSq() < 1e-8) temporaries.side.set(0, 0, 1);
+      if (index === 0) {
+        temporaries.side.copy(temporaries.worldX)
+          .addScaledVector(temporaries.tangent, -temporaries.worldX.dot(temporaries.tangent))
+          .normalize();
+        if (temporaries.side.lengthSq() < 1e-8) {
+          temporaries.side.copy(temporaries.worldZ)
+            .addScaledVector(temporaries.tangent, -temporaries.worldZ.dot(temporaries.tangent))
+            .normalize();
+        }
+      } else {
+        temporaries.frameRotation.setFromUnitVectors(temporaries.previousTangent, temporaries.tangent);
+        temporaries.side.copy(temporaries.previousSide).applyQuaternion(temporaries.frameRotation);
+        temporaries.side.addScaledVector(temporaries.tangent, -temporaries.side.dot(temporaries.tangent)).normalize();
+        if (temporaries.side.lengthSq() < 1e-8) {
+          temporaries.side.copy(temporaries.worldX)
+            .addScaledVector(temporaries.tangent, -temporaries.worldX.dot(temporaries.tangent))
+            .normalize();
+          if (temporaries.side.lengthSq() < 1e-8) {
+            temporaries.side.copy(temporaries.worldZ)
+              .addScaledVector(temporaries.tangent, -temporaries.worldZ.dot(temporaries.tangent))
+              .normalize();
+          }
+        }
+      }
+      temporaries.previousTangent.copy(temporaries.tangent);
+      temporaries.previousSide.copy(temporaries.side);
 
       const vertex = index * 2;
       for (const [sideIndex, direction] of [[0, -1], [1, 1]] as const) {
