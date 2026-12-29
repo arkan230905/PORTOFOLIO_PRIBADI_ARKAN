@@ -34,7 +34,6 @@ export default async function CertificatePage({ params }: CertificatePageProps) 
 
   return (
     <PortfolioDetailShell
-      eyebrow={`SERTIFIKAT ${String(certificateIndex + 1).padStart(2, "0")} / ${String(certificates.length).padStart(2, "0")}`}
       title={certificate.title}
       intro={certificate.description}
     >
