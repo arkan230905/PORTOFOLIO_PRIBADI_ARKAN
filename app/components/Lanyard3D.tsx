@@ -56,7 +56,7 @@ const PALETTE = {
   accentLight: "#A67C52",
 };
 const DEFAULT_SKILLS = ["K3", "Media", "Ops"];
-const DEFAULT_PHOTO_URL = "/docs/images/arkan-id-photo.webp";
+const DEFAULT_PHOTO_URL = "/docs/images/arkan-id-photo.jpeg";
 
 type BodyRef = RefObject<RapierRigidBody>;
 type CardTextures = {
