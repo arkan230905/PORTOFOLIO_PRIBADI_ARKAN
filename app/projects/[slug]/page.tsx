@@ -34,7 +34,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <PortfolioDetailShell
-      eyebrow={`${project.number} / ${project.type}`}
       title={project.title}
       intro={project.description}
     >
