@@ -23,7 +23,6 @@ import { organizationActivities, organizationRoles } from "./data/organization";
 
 const navItems = [
   ["Tentang", "#about"],
-  ["Keahlian", "#expertise"],
   ["Proyek", "#projects"],
   ["Kerja", "#experience"],
   ["Organisasi", "#organization"],
@@ -31,29 +30,6 @@ const navItems = [
   ["Kontak", "#contact"],
 ];
 const HERO_SKILLS = ["BPI", "Internal Audit", "SOP"];
-
-const skills = [
-  {
-    number: "01",
-    title: "Teknis",
-    items: ["Laravel", "PHP", "MySQL", "HTML / CSS", "JavaScript", "Figma · UI/UX", "UML", "ERD", "SAP · ERP fundamentals"],
-  },
-  {
-    number: "02",
-    title: "Bisnis & Akuntansi",
-    items: ["Biaya produksi & HPP", "Analisis proses bisnis", "Akuntansi dasar"],
-  },
-  {
-    number: "03",
-    title: "Keterampilan Interpersonal",
-    items: ["Kepemimpinan", "Negosiasi", "Manajemen proyek", "Koordinasi tim", "Presentasi"],
-  },
-  {
-    number: "04",
-    title: "Bahasa",
-    items: ["Bahasa Indonesia · Penutur asli", "Bahasa Inggris · Dasar–menengah"],
-  },
-];
 
 const education = [
   {
@@ -200,27 +176,11 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="expertise-section section-pad" id="expertise">
-          <div className="section-heading">
-            <div><p className="eyebrow"><span className="eyebrow-dot" /> 02 / KEAHLIAN</p><h2 className="section-title">Bekal yang <em>terarah.</em></h2></div>
-            <p className="section-aside">Landasan teknis, pemahaman bisnis, dan kemampuan berkolaborasi.</p>
-          </div>
-          <div className="skill-grid">
-            {skills.map((group) => (
-              <Reveal className="skill-card" key={group.number}>
-                <span className="skill-number">{group.number}</span>
-                <h3>{group.title}</h3>
-                <ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
         <ProjectShowcase />
 
         <section className="experience-section section-pad" id="experience">
           <div className="section-heading">
-            <div><p className="eyebrow"><span className="eyebrow-dot" /> 04 / PENGALAMAN KERJA</p><h2 className="section-title">Berkarya di ranah <em>digital.</em></h2></div>
+            <div><p className="eyebrow"><span className="eyebrow-dot" /> 03 / PENGALAMAN KERJA</p><h2 className="section-title">Berkarya di ranah <em>digital.</em></h2></div>
             <p className="section-aside">Pengalaman magang dalam pengembangan web, perbaikan proses bisnis, dan audit internal.</p>
           </div>
           <div className="timeline">
@@ -247,7 +207,7 @@ export default function Home() {
 
         <section className="experience-section section-pad" id="organization">
           <div className="section-heading">
-            <div><p className="eyebrow"><span className="eyebrow-dot" /> 05 / PENGALAMAN ORGANISASI</p><h2 className="section-title">Bertumbuh bersama <em>tim.</em></h2></div>
+            <div><p className="eyebrow"><span className="eyebrow-dot" /> 04 / PENGALAMAN ORGANISASI</p><h2 className="section-title">Bertumbuh bersama <em>tim.</em></h2></div>
             <div className="section-aside">
               <p>Kepemimpinan, koordinasi, negosiasi, dan kolaborasi dalam kegiatan mahasiswa.</p>
               <a className="organization-detail-link" href="/organization">LIHAT SEMUA PERAN <ArrowUpRight size={13} /></a>
@@ -283,7 +243,7 @@ export default function Home() {
 
         <section className="credentials-section section-pad" id="education">
           <div className="section-heading">
-            <div><p className="eyebrow"><span className="eyebrow-dot" /> 06 / PENDIDIKAN &amp; SERTIFIKASI</p><h2 className="section-title">Berangkat dari <em>pembelajaran.</em></h2></div>
+            <div><p className="eyebrow"><span className="eyebrow-dot" /> 05 / PENDIDIKAN &amp; SERTIFIKASI</p><h2 className="section-title">Berangkat dari <em>pembelajaran.</em></h2></div>
             <p className="section-aside">Pendidikan formal dan sertifikasi di bidang teknologi, kepemimpinan, dan desain digital.</p>
           </div>
 
@@ -329,7 +289,7 @@ export default function Home() {
 
         <section className="contact-section section-pad" id="contact">
           <div className="contact-top">
-            <p className="eyebrow"><span className="eyebrow-dot" /> 07 / KONTAK</p>
+            <p className="eyebrow"><span className="eyebrow-dot" /> 06 / KONTAK</p>
             <span className="contact-index">MUHAMMAD ARKAN ABIYYU</span>
           </div>
           <h2>Mari wujudkan<br /><em>gagasan.</em></h2>
