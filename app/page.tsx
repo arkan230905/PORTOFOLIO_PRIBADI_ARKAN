@@ -31,6 +31,12 @@ const navItems = [
 ];
 const HERO_SKILLS = ["BPI", "Internal Audit", "SOP"];
 
+const technicalGroups: [string, string[]][] = [
+  ["Pengembangan web", ["Laravel", "PHP", "MySQL", "JavaScript", "HTML / CSS"]],
+  ["Perancangan", ["Figma · UI/UX", "UML", "ERD"]],
+  ["Sistem enterprise", ["SAP · ERP fundamentals"]],
+];
+
 const skills = [
   {
     number: "01",
@@ -201,9 +207,19 @@ export default function Home() {
           <div className="skill-grid">
             {skills.map((group) => (
               <Reveal className="skill-card" key={group.number}>
-                <span className="skill-number">{group.number}</span>
                 <h3>{group.title}</h3>
-                <ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                {group.number === "01" ? (
+                  <div className="skill-groups">
+                    {technicalGroups.map(([label, items]) => (
+                      <div key={label}>
+                        <h4>{label}</h4>
+                        <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                )}
               </Reveal>
             ))}
           </div>
